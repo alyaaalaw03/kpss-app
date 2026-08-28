@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KPSS Çalışma Portalı</title>
+
+    <!-- PWA Manifest & Temalandırma -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="icon" type="image/svg+xml" href="icon.svg">
+    <link rel="apple-touch-icon" href="icon.svg">
+
+    <!-- El Yazısı Fontu (Caveat) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Caveat', cursive;
+            background-color: #f9f9f9;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 30px;
+            color: #333;
+            text-align: center;
+        }
+
+        .button-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .btn {
+            font-family: 'Caveat', cursive;
+            font-size: 2.2rem;
+            padding: 15px 25px;
+            border: none;
+            border-radius: 15px;
+            color: #ffffff;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+        /* Soft Renk Kodları */
+        .btn-turkce { background-color: #ff8b8b; }       /* Soft Kırmızı */
+        .btn-matematik { background-color: #8ce8a3; }    /* Soft Yeşil */
+        .btn-vatandaslik { background-color: #82c8e6; }  /* Soft Mavi */
+        .btn-cografya { background-color: #ffbe76; }     /* Soft Turuncu */
+        .btn-cografya-deneme { background-color: #e09f53; } /* Soft Koyu Turuncu */
+        .btn-tarih { background-color: #f6e58d; color: #444; } /* Soft Sarı */
+    </style>
+</head>
+<body>
+
+    <h1>KPSS Ders Portalı</h1>
+
+    <div class="button-container">
+        <a href="https://youtube.com/playlist?list=PLAh0ehKiy7G4&si=l9KMOT5rX2gc2y0t" target="_blank" class="btn btn-turkce">Türkçe</a>
+        <a href="https://youtube.com/playlist?list=PLMwHBpnpTAko&si=6MBFgd9WLUnLj2Zh" target="_blank" class="btn btn-matematik">Matematik</a>
+        <a href="https://youtube.com/playlist?list=PLnBnugScc-7IGIbGbMU46xf6pBV6YyEtd&si=Ny1fJFo3C__Mqi7I" target="_blank" class="btn btn-vatandaslik">Vatandaşlık</a>
+        <a href="https://youtu.be/oyaKMaRRhsI?si=CVUbL4bNo2LPhcog" target="_blank" class="btn btn-cografya">Coğrafya</a>
+        <a href="https://youtu.be/9wtYEVtwCM0?si=hvSgYY_qQdetx5HN" target="_blank" class="btn btn-cografya-deneme">Coğrafya Denemeleri</a>
+        <a href="https://youtu.be/oyaKMaRRhsI?si=f4am4agGJ26iv_UG" target="_blank" class="btn btn-tarih">Tarih</a>
+    </div>
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js');
+        }
+    </script>
+</body>
+</html>
